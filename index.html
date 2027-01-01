@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Đi Cần Giờ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    .places-section {
+    margin-top: 32px;
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.place-card {
+    background: var(--white, #ffffff);
+    border: 1.5px solid var(--beige-dark, #e6dcc8);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 14px rgba(27, 59, 111, 0.06);
+}
+
+.place-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(27, 59, 111, 0.12);
+}
+
+.place-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+    background: #f5efe6;
+}
+
+.place-card-content {
+    padding: 16px 18px 20px;
+}
+
+.place-card-content h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--blue, #1B3B6F);
+}
+
+.place-card-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #4a5568;
+}
+
+@media (max-width: 768px) {
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+}
+            :root {
+            --blue: #1B3B6F;
+            --blue-light: #3A6EA5;
+            --beige: #F5EFE6;
+            --beige-dark: #E8DFCA;
+            --white: #FFFFFF;
+            --black: #141414;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--white) 50%, #E6EEF8 100%);
+            color: var(--black);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas nền cho hiệu ứng Bling Bling & Bay lượn */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Các icon bay lượn xung quanh */
+        .floating-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+            animation: floatDrift 8s ease-in-out infinite;
+        }
+
+        @keyframes floatDrift {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Thẻ chính (Hero Card) */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--beige-dark);
+            border-radius: 28px;
+            padding: 50px 35px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(27, 59, 111, 0.12);
+            position: relative;
+            overflow: hidden;
+            animation: gentleBob 6s ease-in-out infinite;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--black), var(--blue), var(--blue-light), var(--beige-dark), var(--black));
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--black);
+            color: var(--beige);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* Hiệu ứng chữ ánh sáng bling bling */
+        .title-bling {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, var(--blue) 0%, var(--black) 25%, #6CA0DC 50%, var(--blue) 75%, var(--black) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 4s linear infinite;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #444;
+            margin-bottom: 28px;
+        }
+
+        /* Khung ảnh đại diện */
+        .avatar-wrapper {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--blue), var(--beige-dark), var(--black));
+            box-shadow: 0 10px 30px rgba(27, 59, 111, 0.25);
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--white);
+        }
+
+        .grad-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--black);
+            margin-bottom: 6px;
+        }
+
+        .grad-major {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        /* Đếm ngược */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .time-box {
+            background: var(--blue);
+            color: var(--white);
+            min-width: 78px;
+            padding: 14px 10px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(27, 59, 111, 0.2);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            color: var(--beige);
+            text-transform: uppercase;
+        }
+
+        /* Nút bấm hiệu ứng bling */
+        .btn-bling {
+            background: linear-gradient(135deg, var(--blue), var(--black));
+            color: var(--white);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 8px 24px rgba(27, 59, 111, 0.3);
+        }
+
+        .btn-bling:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(27, 59, 111, 0.45);
+        }
+
+        /* Phần thông tin sự kiện */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 32px;
+        }
+
+        .info-card {
+            background: var(--white);
+            border: 1.5px solid var(--beige-dark);
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--blue);
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card h3 {
+            color: var(--blue);
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            color: var(--black);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Dresscode dots */
+        .color-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid #ccc;
+        }
+
+        /* Form gửi lời chúc */
+        .section-box {
+            background: var(--white);
+            border: 1.5px solid var(--beige-dark);
+            border-radius: 24px;
+            padding: 35px 30px;
+            margin-top: 32px;
+            box-shadow: 0 12px 35px rgba(20, 20, 20, 0.06);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--beige-dark);
+            border-radius: 14px;
+            background: var(--beige);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            color: var(--black);
+            outline: none;
+            transition: border 0.25s, background 0.25s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue);
+            background: var(--white);
+        }
+
+        /* Danh sách lời chúc */
+        .wish-list {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .wish-item {
+            background: var(--beige);
+            border-left: 4px solid var(--blue);
+            padding: 16px 18px;
+            border-radius: 14px;
+        }
+
+        .wish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .wish-name {
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .wish-badge {
+            font-size: 0.78rem;
+            background: var(--blue);
+            color: var(--white);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .wish-msg {
+            color: #333;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .title-bling { font-size: 2.2rem; }
+            .hero-card { padding: 36px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nền hiệu ứng hạt sáng Bling Bling -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Các biểu tượng bay lượn -->
+    <div class="floating-item" style="top: 10%; left: 6%; font-size: 2rem;">🎓</div>
+    <div class="floating-item" style="top: 22%; right: 8%; font-size: 1.8rem; animation-delay: 1.5s;">✨</div>
+    <div class="floating-item" style="bottom: 18%; left: 8%; font-size: 1.6rem; animation-delay: 3s;">✦</div>
+    <div class="floating-item" style="bottom: 12%; right: 7%; font-size: 2rem; animation-delay: 2s;">🎓</div>
+
+    <div class="container">
+        <!-- Thẻ mời chính -->
+        <div class="hero-card">
+            <div class="badge">take a trip</div>
+            <h1 class="title-bling">Cần Giờ</h1>
+            <p class="subtitle">Hành trình khám phá thiên nhiên và ẩm thực biển trong ngày</p>
+
+            <div class="avatar-wrapper">
+                <!-- Thay đường link ảnh của bạn vào src bên dưới -->
+                <img src="static/images/tap_the.jpg" alt="phòng 1409">
+            </div>
+
+            <div class="grad-name">Chào mình bạn đến với thế giới của chúng mình</div>
+            <div class="grad-major">Đơn giản là chia sẻ với bạn vẻ đẹp thông qua những bức ảnh</div>
+
+            <!-- Đồng hồ đếm ngược -->
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>Ngày</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Giờ</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Phút</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Giây</small></div>
+            </div>
+
+            <button class="btn-bling" launchHearts()="triggerBlingBurst()">✨ Tung Hoa Chúc Mừng ✨</button>
+        </div>
+        <!-- Thông tin thời gian, địa điểm, dresscode -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">🗓️</div>
+                <h3>Thời Gian</h3>
+                <p>08:30 • Thứ bảy<br>Ngày 16/01/2027</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <h3>Điểm đến</h3>
+                <p>408 Rừng Sác, Bình Khánh, TP.HCM </p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">👔</div>
+                <h3>Dress Code</h3>
+                <p>Xanh dương • Trắng • Be • Đen</p>
+                <div class="color-dots">
+                    <span class="dot" style="background: #1B3B6F;" title="Xanh dương"></span>
+                    <span class="dot" style="background: #FFFFFF;" title="Trắng"></span>
+                    <span class="dot" style="background: #F5EFE6;" title="Be"></span>
+                    <span class="dot" style="background: #141414;" title="Đen"></span>
+                </div>
+            </div>
+            </div>
+            <div class="places-section">
+    <div class="places-grid">
+        <div class="place-card">
+            <img src="static/images/dao_khi.png" alt="Đảo Khỉ Cần Giờ">
+            <div class="place-card-content">
+                <h3>1. Đảo Khỉ & Rừng Sác</h3>
+                <p>Đi dạo giữa rừng ngập mặn, ngắm khỉ tự nhiên và tìm hiểu di tích Chiến khu Rừng Sác.</p>
+            </div>
+        </div>
+        <div class="place-card">
+            <img src="static/images/bai_bien.png" alt="Biển 30/4 Cần Giờ">
+            <div class="place-card-content">
+                <h3>2. Biển 30/4</h3>
+                <p>Check-in bãi biển cát đen đặc trưng, hóng gió biển và thư giãn buổi trưa.</p>
+            </div>
+        </div>
+        <div class="place-card">
+            <img src="static/images/cho.png" alt="Chợ Hàng Dương">
+            <div class="place-card-content">
+                <h3>3. Chợ Hàng Dương</h3>
+                <p>Thưởng thức hải sản tươi sống giá bình dân: ốc, ghẹ, hàu nướng mỡ hành.</p>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Form xác nhận & Gửi lời nhắn gửi -->
+        <div class="section-box">
+            <h2 class="section-title">Gửi Lời nhắn gửi & Xác Nhận Tham Dự</h2>
+            <form id="wish-form">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Tên của bạn..." required>
+                </div>
+                <div class="form-group">
+                    <select id="attendance">
+                        <option value="Sẽ tham dự">🎉 Mình chắc chắn sẽ đến chung vui!</option>
+                        <option value="Gửi lời chúc từ xa">💌 Mình bận nhưng gửi lời chúc từ xa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="3" placeholder="Viết vài lời chúc tốt đẹp nhé..." required></textarea>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-bling">Gửi Lời nhắn gửi ✨</button>
+                </div>
+            </form>
+
+            <!-- Danh sách lời nhắn gửi -->
+            <div class="wish-list" id="wish-list">
+                {% for w in wishes %}
+                <div class="wish-item">
+                    <div class="wish-header">
+                        <span class="wish-name">{{ w.name }}</span>
+                        <span class="wish-badge">{{ w.attendance }}</span>
+                    </div>
+                    <div class="wish-msg">{{ w.message }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. ĐỒNG HỒ ĐẾM NGƯỢC (Chỉnh ngày đi chơi của bạn tại đây)
+        const targetDate = new Date("2027-01-16T08:30:00+07:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff <= 0) return;
+
+            document.getElementById("days").innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            document.getElementById("hours").innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. HIỆU ỨNG BLING BLING & BAY LƯỢN TRÊN CANVAS
+        const canvas = document.getElementById("sparkle-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        const colors = ["#1B3B6F", "#3A6EA5", "#E8DFCA", "#FFFFFF", "#141414"];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        class Sparkle {
+            constructor(x, y, burst = false) {
+                this.x = x ?? Math.random() * canvas.width;
+                this.y = y ?? Math.random() * canvas.height;
+                this.size = burst ? Math.random() * 6 + 3 : Math.random() * 4 + 1.5;
+                this.speedX = burst ? (Math.random() - 0.5) * 9 : (Math.random() - 0.5) * 0.8;
+                this.speedY = burst ? (Math.random() - 0.5) * 9 - 2 : -Math.random() * 0.8 - 0.2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.alpha = Math.random();
+                this.alphaSpeed = Math.random() * 0.03 + 0.01;
+                this.burst = burst;
+                this.life = burst ? 90 : Infinity;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.burst) {
+                    this.speedY += 0.12; // trọng lực nhẹ
+                    this.life--;
+                    this.alpha = Math.max(0, this.life / 90);
+                } else {
+                    this.alpha += this.alphaSpeed;
+                    if (this.alpha >= 1 || this.alpha <= 0.15) this.alphaSpeed *= -1;
+                    if (this.y < -10) {
+                        this.y = canvas.height + 10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.translate(this.x, this.y);
+                // Vẽ ngôi sao 4 cánh lấp lánh (bling)
+                ctx.beginPath();
+                const s = this.size;
+                ctx.moveTo(0, -s * 2);
+                ctx.quadraticCurveTo(0, 0, s * 2, 0);
+                ctx.quadraticCurveTo(0, 0, 0, s * 2);
+                ctx.quadraticCurveTo(0, 0, -s * 2, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -s * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Tạo 55 hạt sáng bay lượn nền
+        for (let i = 0; i < 55; i++) {
+            particles.push(new Sparkle());
+        }
+
+        function triggerBlingBurst() {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2.5;
+            for (let i = 0; i < 60; i++) {
+                particles.push(new Sparkle(cx, cy, true));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 3. GỬI LỜI CHÚC VỀ BACKEND PYTHON
+        document.getElementById("wish-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const attendance = document.getElementById("attendance").value;
+            const message = document.getElementById("message").value;
+
+            const res = await fetch("/api/wish", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, attendance, message })
+            });
+
+            const data = await res.json();
+            if (data.status === "success") {
+                const list = document.getElementById("wish-list");
+                const item = document.createElement("div");
+                item.className = "wish-item";
+                item.innerHTML = `
+                    <div class="wish-header">
+                        <span class="wish-name">${data.wish.name}</span>
+                        <span class="wish-badge">${data.wish.attendance}</span>
+                    </div>
+                    <div class="wish-msg">${data.wish.message}</div>
+                `;
+                list.prepend(item);
+                document.getElementById("wish-form").reset();
+                triggerBlingBurst();
+            }
+        });
+    </script>
+</body>
+</html>
